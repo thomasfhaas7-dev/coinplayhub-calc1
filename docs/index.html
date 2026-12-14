@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>coinplayhub-calc: crypto, betting and gaming maths in JavaScript</title>
+<meta name="description" content="Live demo of coinplayhub-calc, a dependency-free JavaScript module for APR to APY, betting odds conversion and game sensitivity maths. Full calculators at CoinPlayHub.">
+<style>
+  :root { --bg:#f5f7fa; --card:#fff; --border:#d8dee4; --text:#1f2328; --muted:#59636e; --accent:#007a4d; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.7rem; line-height:1.25; margin: 8px 0; }
+  .lede, .muted { color: var(--muted); }
+  a { color: var(--accent); }
+  section { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:20px 0; }
+  h2 { font-size:1.15rem; margin:0 0 10px; }
+  .row { display:flex; flex-wrap:wrap; gap:12px; }
+  label { display:flex; flex-direction:column; font-size:.9rem; flex:1 1 140px; }
+  input, select { font:inherit; padding:8px 10px; border:1px solid var(--border); border-radius:8px; min-height:44px; }
+  output { display:block; margin-top:10px; font-weight:600; }
+  code, pre { background:#eef1f4; border-radius:6px; }
+  code { padding:1px 5px; } pre { padding:12px; overflow-x:auto; }
+  footer { font-size:.9rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>coinplayhub-calc</h1>
+  <p class="lede">A small JavaScript module with the maths behind the <a href="https://coinplayhub.bet/tools/">free crypto, betting and gaming calculators at CoinPlayHub</a>. The three demos below run in your browser using the library. Source and docs are on <a href="https://github.com/thomasfhaas7-dev/coinplayhub-calc1">GitHub</a>.</p>
+
+  <section>
+    <h2>APR to APY</h2>
+    <div class="row">
+      <label>APR (%) <input id="apr" type="number" step="any" value="10"></label>
+      <label>Compounding <select id="n"><option value="365">Daily</option><option value="52">Weekly</option><option value="12">Monthly</option><option value="1">Yearly</option></select></label>
+    </div>
+    <output id="apyOut"></output>
+    <p class="muted">Code: <code>finance.aprToApy(apr, n)</code>. Full tool: <a href="https://coinplayhub.bet/tools/apr-apy-converter/">APR to APY converter</a> · Guide: <a href="https://coinplayhub.bet/learn/investing/apr-vs-apy/">APR vs APY in crypto</a></p>
+  </section>
+
+  <section>
+    <h2>Betting odds converter</h2>
+    <div class="row"><label>Decimal odds <input id="dec" type="number" step="any" min="1.01" value="2.5"></label></div>
+    <output id="oddsOut"></output>
+    <p class="muted">Code: <code>odds.toFraction(d)</code>, <code>odds.toAmerican(d)</code>. Full tool: <a href="https://coinplayhub.bet/tools/odds-converter/">odds converter</a> · Also: <a href="https://coinplayhub.bet/tools/kelly-criterion/">Kelly criterion calculator</a>, <a href="https://coinplayhub.bet/tools/parlay-calculator/">parlay calculator</a></p>
+  </section>
+
+  <section>
+    <h2>Game sensitivity converter</h2>
+    <div class="row">
+      <label>Sensitivity <input id="sens" type="number" step="any" value="1.2"></label>
+      <label>From <select id="from"><option value="cs2">CS2</option><option value="apex">Apex Legends</option><option value="valorant">Valorant</option><option value="ow2">Overwatch 2</option></select></label>
+      <label>To <select id="to"><option value="valorant">Valorant</option><option value="cs2">CS2</option><option value="apex">Apex Legends</option><option value="ow2">Overwatch 2</option></select></label>
+      <label>DPI <input id="dpi" type="number" step="any" value="800"></label>
+    </div>
+    <output id="sensOut"></output>
+    <p class="muted">Code: <code>gaming.convertSens(sens, from, to)</code>, <code>gaming.cm360(YAW[game], sens, dpi)</code>. Full tools: <a href="https://coinplayhub.bet/tools/sensitivity-converter/">sensitivity converter</a>, <a href="https://coinplayhub.bet/tools/cm-360-calculator/">cm/360 calculator</a>, <a href="https://coinplayhub.bet/tools/edpi-calculator/">eDPI calculator</a></p>
+  </section>
+
+  <section>
+    <h2>Use it</h2>
+<pre><code>import { finance, odds, gaming, YAW } from 'coinplayhub-calc';
+finance.aprToApy(10, 365);              // 10.5156
+odds.toFraction(2.5);                   // "3/2"
+gaming.convertSens(1.2, 'cs2', 'valorant'); // 0.3771</code></pre>
+    <p class="muted">More: <a href="https://coinplayhub.bet/tools/dca-calculator/">DCA calculator</a>, <a href="https://coinplayhub.bet/tools/crypto-profit-calculator/">crypto profit calculator</a>, <a href="https://coinplayhub.bet/tools/liquidation-price-calculator/">liquidation price calculator</a>, <a href="https://coinplayhub.bet/tools/crypto-converter/">live crypto converter</a>, <a href="https://coinplayhub.bet/learn/crypto-tax/">crypto tax guides by country</a>.</p>
+  </section>
+
+  <footer>Results are estimates for education, not financial, tax or betting advice. MIT licensed. Made by <a href="https://coinplayhub.bet/">CoinPlayHub</a>.</footer>
+</main>
+<script type="module">
+import { finance, odds, gaming, YAW } from './calc.js';
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 4) => Number.isFinite(x) ? (+x.toFixed(d)).toLocaleString('en') : '—';
+function apy() { $('apyOut').textContent = `${fmt(+$('apr').value, 4)}% APR = ${fmt(finance.aprToApy(+$('apr').value, +$('n').value), 4)}% APY`; }
+function oddsRun() {
+  const d = +$('dec').value;
+  if (!(d > 1)) { $('oddsOut').textContent = 'Decimal odds must be above 1.00.'; return; }
+  const a = odds.toAmerican(d);
+  $('oddsOut').textContent = `${fmt(d)} = ${odds.toFraction(d)} = ${a > 0 ? '+' : ''}${Math.round(a)} · implied probability ${fmt(100 / d, 2)}%`;
+}
+function sens() {
+  const s = +$('sens').value, f = $('from').value, t = $('to').value, dpi = +$('dpi').value;
+  if (!(s > 0)) { $('sensOut').textContent = '—'; return; }
+  const cm = dpi > 0 ? ` · ${fmt(gaming.cm360(YAW[f], s, dpi), 2)} cm/360°` : '';
+  $('sensOut').textContent = `${fmt(gaming.convertSens(s, f, t))} in ${$('to').selectedOptions[0].text}${cm}`;
+}
+['apr', 'n'].forEach(id => $(id).addEventListener('input', apy));
+$('dec').addEventListener('input', oddsRun);
+['sens', 'from', 'to', 'dpi'].forEach(id => $(id).addEventListener('input', sens));
+apy(); oddsRun(); sens();
+</script>
+</body>
+</html>

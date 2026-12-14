@@ -1,0 +1,14 @@
+{
+  "name": "coinplayhub-calc",
+  "version": "1.0.0",
+  "description": "Crypto, betting and gaming maths with no dependencies: APR/APY, DCA, profit, liquidation, Kelly, parlay, odds conversion, mouse sensitivity, cm/360 and more. Powers the calculators at coinplayhub.bet.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "files": ["src"],
+  "scripts": { "test": "node --test" },
+  "keywords": ["crypto", "calculator", "apy", "apr", "dca", "kelly-criterion", "betting-odds", "odds-converter", "sensitivity-converter", "cm360", "esports"],
+  "homepage": "https://coinplayhub.bet/tools/",
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}
